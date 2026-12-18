@@ -348,7 +348,10 @@
 
     .install-card .code-block {
       margin: 10px 0 0;
+      position: relative;
+      margin: 0;
     }
+
 
     .hint {
       display: flex;
@@ -518,6 +521,7 @@
       padding: 11px;
       font-size: 11px;
     }
+
 
     .rules-grid {
       display: grid;
@@ -778,7 +782,9 @@ import '@anniepark/class-emmet';</code></pre>
         <article class="install-card">
           <h3 data-ko="jsDelivr CDN으로 사용" data-en="Use the jsDelivr CDN">jsDelivr CDN으로 사용</h3>
           <p data-ko="공개 GitHub 저장소에 있는 파일을 HTML에서 바로 불러옵니다." data-en="Load the file directly into your HTML from the public GitHub repository.">공개 GitHub 저장소에 있는 파일을 HTML에서 바로 불러옵니다.</p>
-          <pre class="code-block"><code>&lt;script src="https://cdn.jsdelivr.net/gh/annie309409/class-emmet@main/index.js" defer&gt;&lt;/script&gt;</code></pre>
+          <div class="code-view">
+            <pre class="code-block"><code>&lt;script src="https://cdn.jsdelivr.net/gh/annie309409/class-emmet@main/index.js" defer&gt;&lt;/script&gt;</code></pre>
+          </div>
           <div class="hint">
             <span data-ko="정적 파일 어디서든 사용할 수 있습니다!" data-en="You can use it with static HTML files!">정적 파일 어디서든 사용할 수 있습니다!</span>
           </div>
@@ -1122,7 +1128,60 @@ import '@anniepark/class-emmet';</code></pre>
       shortcutCount.textContent = visibleCount;
     });
 
-    setLanguage('en');
+    setLanguage('ko');
+
+    function setStyle (dom, wrapSt){
+        for(const st in wrapSt){
+        dom.style[st] = wrapSt[st] 
+      };
+
+    }
+
+    function clipboard(text){
+      navigator.clipboard.writeText(text);
+    }
+
+    const cb =  document.querySelectorAll('.code-block');
+    cb.forEach(c=>{
+      const copyBtn =  document.createElement('span');
+      const copyWrap =  document.createElement('div');
+      const cCopy =  c.cloneNode(true);
+      c.classList.replace('code-block','block-wrap');
+      copyBtn.textContent = 'copy';
+      let wrapSt = {
+        width:'100%',
+        overflow : 'hidden',
+        position : 'relative'
+      }
+
+      let btnst = {
+        position:'absolute',
+        right:0,
+        top:0,
+        background : '#333',
+        color: '#fff',
+        zIndex:99,
+        cursor:'pointer',
+        padding :'0 5px',
+
+      }
+
+      setStyle(c, wrapSt);
+      setStyle(copyBtn,btnst)
+
+      c.innerHTML = '';
+      c.append(copyBtn);
+      c.append(cCopy);
+
+      copyBtn.addEventListener('click',function(){
+        clipboard(c.querySelector('code').textContent);
+        copyBtn.textContent = 'copied';
+        setTimeout(function(){
+          copyBtn.textContent = 'copy';
+        },500)
+
+      });
+    });
   </script>
 </body>
 </html>
