@@ -913,7 +913,7 @@ import '@anniepark/class-emmet';</code></pre>
       </div>
 
       <div class="table-tools">
-        <p><strong id="shortcut-count">106</strong><span data-ko="개 단축키" data-en=" shortcuts">개 단축키</span></p>
+        <p><strong id="shortcut-count">102</strong><span data-ko="개 단축키" data-en=" shortcuts">개 단축키</span></p>
         <input class="search-input" id="shortcut-search" type="search" placeholder="예: bgc 또는 background-color" aria-label="단축키 검색" data-ko-placeholder="예: bgc 또는 background-color" data-en-placeholder="e.g. bgc or background-color" data-ko-aria-label="단축키 검색" data-en-aria-label="Search shortcuts">
       </div>
       <div class="table-wrap">
@@ -1099,6 +1099,9 @@ import '@anniepark/class-emmet';</code></pre>
       document.querySelectorAll('[data-ko-aria-label][data-en-aria-label]').forEach(element => {
         element.setAttribute('aria-label', element.getAttribute(`data-${language}-aria-label`));
       });
+      document.querySelectorAll('.copy-code-button').forEach(button => {
+        button.setAttribute('aria-label', language === 'ko' ? '코드 복사' : 'Copy code');
+      });
 
       languageButtons.forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.language === language));
@@ -1114,6 +1117,7 @@ import '@anniepark/class-emmet';</code></pre>
     const shortcutSearch = document.querySelector('#shortcut-search');
     const shortcutRows = [...document.querySelectorAll('#shortcut-list tr')];
     const shortcutCount = document.querySelector('#shortcut-count');
+    shortcutCount.textContent = shortcutRows.length;
 
     shortcutSearch.addEventListener('input', () => {
       const query = shortcutSearch.value.trim().toLowerCase();
@@ -1143,11 +1147,16 @@ import '@anniepark/class-emmet';</code></pre>
 
     const cb =  document.querySelectorAll('.code-block');
     cb.forEach(c=>{
-      const copyBtn =  document.createElement('span');
+      const copyBtn =  document.createElement('button');
       const copyWrap =  document.createElement('div');
       const cCopy =  c.cloneNode(true);
       c.classList.replace('code-block','block-wrap');
       copyBtn.textContent = 'copy';
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-code-button';
+      copyBtn.setAttribute('aria-label', '코드 복사');
+      copyBtn.dataset.koAriaLabel = '코드 복사';
+      copyBtn.dataset.enAriaLabel = 'Copy code';
       let wrapSt = {
         width:'100%',
         overflow : 'hidden',
@@ -1163,6 +1172,9 @@ import '@anniepark/class-emmet';</code></pre>
         zIndex:1,
         cursor:'pointer',
         padding :'0 5px',
+        border:'0',
+        borderRadius:'4px',
+        font:'inherit',
 
       }
 
