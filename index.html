@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HTML 클래스만으로 간단한 CSS를 적용하는 class-emmet 사용 안내">
+  <title>class-emmet — HTML로 간단한 CSS</title>
+  <script src="./index.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --muted: #64716b;
+      --line: #e2e9e3;
+      --paper: #f5f7f2;
+      --card: #fff;
+      --green: #18745a;
+      --green-dark: #103f32;
+      --lime: #d7f477;
+      --shadow: 0 18px 55px rgb(25 54 42 / 9%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    code,
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    code {
+      color: #155e49;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 0 max(24px, calc((100vw - 1120px) / 2));
+      border-bottom: 1px solid rgb(226 233 227 / 80%);
+      background: rgb(245 247 242 / 92%);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .brand span {
+      color: var(--green);
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .nav a:hover {
+      color: var(--green);
+    }
+
+    .language-toggle {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--card);
+    }
+
+    .language-toggle button {
+      padding: 5px 8px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .language-toggle button[aria-pressed="true"] {
+      background: var(--green);
+      color: white;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+      align-items: center;
+      gap: 54px;
+      padding: 88px 0 78px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid #d5e6db;
+      border-radius: 999px;
+      background: #edf5ed;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #72b65a;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 700px;
+      font-size: clamp(38px, 6vw, 40px);
+      line-height: 1.02;
+      letter-spacing: -0.075em;
+
+    }
+    h2 {
+      max-width: 700px;
+      margin: 22px 0 18px;
+      font-size: clamp(28px, 5vw, 30px);
+      line-height: 1.02;
+      letter-spacing: -0.075em;
+      color: #555555;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: #115c46;
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid #dfe9df;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d6ddd6;
+    }
+
+    .hero-code,
+    .code-block {
+      overflow-x: auto;
+      padding: 15px 16px;
+      border: 1px solid #e8eee8;
+      border-radius: 11px;
+      background: #f7f9f6;
+      color: #33423a;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .hero-code {
+      margin-bottom: 18px;
+      white-space: pre;
+    }
+
+    .hero-code .highlight {
+      color: var(--green);
+    }
+
+    .hero-result {
+      display: grid;
+      min-height: 132px;
+      place-items: center;
+      border-radius: 13px;
+      background: #fc0;
+      color: #352f15;
+      font-weight: 800;
+    }
+
+    .hero-result small {
+      display: block;
+      color: #6a5a08;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 68px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 82px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 7px;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.055em;
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .section-number {
+      color: #98a49d;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .install-card,
+    .example-card,
+    .rule-card {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--card);
+    }
+
+    .install-card h3,
+    .example-card h3 {
+      margin-bottom: 7px;
+      font-size: 17px;
+    }
+
+    .install-card p,
+    .example-card p {
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .install-card .code-block {
+      margin: 10px 0 0;
+    }
+
+    .hint {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 17px;
+      padding: 13px 15px;
+      border: 1px solid #e6edda;
+      border-radius: 10px;
+      background: #f4f8e9;
+      color: #536147;
+      font-size: 13px;
+    }
+
+    .hint strong {
+      color: #344c24;
+    }
+
+    .playground {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 18px;
+    }
+
+    .playground-controls,
+    .playground-stage {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--card);
+    }
+
+    .playground-controls label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .class-input {
+      width: 100%;
+      min-height: 108px;
+      resize: vertical;
+      padding: 13px;
+      border: 1px solid #d8e1da;
+      border-radius: 10px;
+      outline: none;
+      background: #fbfcfa;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .class-input:focus,
+    .search-input:focus {
+      border-color: #71a992;
+      box-shadow: 0 0 0 3px rgb(24 116 90 / 12%);
+    }
+
+    .control-note {
+      margin: 9px 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: #35463c;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .preset:hover {
+      border-color: #9dc7b3;
+      color: var(--green);
+    }
+
+    .playground-stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+      background: #edf2eb;
+    }
+
+    .stage-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .stage-area {
+      display: grid;
+      flex: 1;
+      min-height: 230px;
+      place-items: center;
+      padding: 16px;
+      border: 1px dashed #cbd6cc;
+      border-radius: 11px;
+      background: rgb(255 255 255 / 54%);
+    }
+
+    .preview-card {
+      display: grid;
+      width: 100%;
+      min-height: 150px;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+      transition: width 180ms ease, height 180ms ease;
+    }
+
+    .preview-card strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .preview-card span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      opacity: 0.72;
+    }
+
+    .current-classes {
+      overflow-wrap: anywhere;
+      margin: 12px 0 0;
+      color: #526158;
+      font-size: 12px;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .example-card {
+      min-width: 0;
+    }
+
+    .example-result {
+      display: grid;
+      min-height: 94px;
+      margin-bottom: 17px;
+      place-items: center;
+      color: #25352d;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .example-card .code-block {
+      margin: 0;
+      padding: 11px;
+      font-size: 11px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rule-card {
+      padding: 17px;
+    }
+
+    .rule-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .rule-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .console-box {
+      overflow-x: auto;
+      padding: 18px;
+      border-radius: 12px;
+      background: #17231e;
+      color: #d8f1dd;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .table-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 15px;
+    }
+
+    .table-tools p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search-input {
+      width: min(340px, 100%);
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid #d8e1da;
+      border-radius: 9px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 680px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    thead {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      background: #f0f5ef;
+    }
+
+    th,
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #edf0ec;
+      vertical-align: top;
+    }
+
+    th {
+      color: #58665d;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:hover {
+      background: #f9fbf7;
+    }
+
+    td code {
+      white-space: nowrap;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        padding: 62px 0;
+      }
+
+      .hero-panel {
+        max-width: 540px;
+      }
+
+      .examples-grid,
+      .rules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .playground {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        min-height: 62px;
+        padding: 0 16px;
+      }
+
+      .nav {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .nav a:last-child {
+        display: none;
+      }
+
+      .page {
+        width: min(100% - 30px, 1120px);
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      .hero-panel,
+      .install-card,
+      .playground-controls,
+      .playground-stage {
+        padding: 17px;
+      }
+
+      .section {
+        padding: 50px 0;
+      }
+
+      .section-heading,
+      .table-tools {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .install-grid,
+      .examples-grid,
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">class<span>-emmet</span></a>
+    <nav class="nav" aria-label="페이지 메뉴" data-ko-aria-label="페이지 메뉴" data-en-aria-label="Page navigation">
+      <a href="#start" data-ko="사용 방법" data-en="How to use">사용 방법</a>
+      <a href="#try" data-ko="미리 해보기" data-en="Try it">미리 해보기</a>
+      <a href="#shortcuts" data-ko="단축키 목록" data-en="Shortcuts">단축키 목록</a>
+    </nav>
+    <div class="language-toggle" role="group" aria-label="언어 선택" data-ko-aria-label="언어 선택" data-en-aria-label="Select language">
+      <button type="button" data-language="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-language="en" aria-pressed="true">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page hero" id="home">
+      <div>
+        <span class="eyebrow">VS Code Emmet style</span>
+        <h2 data-ko="CSS에서 사용하는 Emmet을 알고 있나요?" data-en="Are you familiar with Emmet for CSS?">CSS에서 사용하는 Emmet을 알고 있나요?</h2>
+        <h1 data-ko="HTML에 클래스만 추가하면 됩니다!" data-en="Just add a class to your HTML!">HTML에 클래스만 추가하면 됩니다!</h1>
+        <p class="hero-copy" data-ko="이미 만들어진 프로젝트에서 간단한 CSS를 더하기 번거로울 때, HTML의 class에 짧은 표기만 넣어 스타일을 적용해 보세요. VS Code Emmet CSS 약어를 바탕으로 만들었습니다." data-en="When it feels cumbersome to add a small amount of CSS to an existing project, add a short notation to an HTML class to apply the style. The abbreviations are based on VS Code Emmet CSS.">
+          이미 만들어진 프로젝트에서 간단한 CSS를 더하기 번거로울 때,
+          HTML의 class에 짧은 표기만 넣어 스타일을 적용해 보세요.
+          VS Code Emmet CSS 약어를 바탕으로 만들었습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#try" data-ko="테스트 해보기" data-en="Try it">테스트 해보기</a>
+          <a class="button secondary" href="#shortcuts" data-ko="클래스명 찾아보기" data-en="Browse shortcuts">클래스명 찾아보기</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="사용 예시" data-ko-aria-label="사용 예시" data-en-aria-label="Usage example">
+        <div class="panel-top">
+          <span data-ko="HTML 예시" data-en="HTML example">HTML 예시</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <pre class="hero-code">&lt;div class="<span class="highlight">p16px bgc#fc0 bdrs12px</span>"&gt;
+  <span data-ko="간단한 스타일" data-en="Simple styling">간단한 스타일</span>
+&lt;/div&gt;</pre>
+        <div class="hero-result p16px bgc#fc0 bdrs12px">
+          <div><span data-ko="클래스만 추가했어요" data-en="Styled with classes only">클래스만 추가했어요</span><small>padding · background · radius</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="page section" id="start">
+      <div class="section-heading">
+        <div>
+          <span class="section-number" data-ko="01 / 시작하기" data-en="01 / GET STARTED">01 / 시작하기</span>
+          <h2 data-ko="불러오는 방법을 고르세요" data-en="Choose how to add the library">불러오는 방법을 고르세요</h2>
+          <p data-ko="Vite 프로젝트에서는 npm으로, HTML 파일만 있다면 jsDelivr로 불러오면 됩니다." data-en="Use npm in a Vite project, or load it from jsDelivr if you only have an HTML file.">Vite 프로젝트에서는 npm으로, HTML 파일만 있다면 jsDelivr로 불러오면 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="install-grid">
+        <article class="install-card">
+          <h3 data-ko="npm으로 설치" data-en="Install with npm">npm으로 설치</h3>
+          <p data-ko="npm에 패키지가 게시된 뒤, Vite 같은 도구를 쓰는 프로젝트에서 사용하세요." data-en="After the package is published to npm, use it in a project built with a tool such as Vite.">npm에 패키지가 게시된 뒤, Vite 같은 도구를 쓰는 프로젝트에서 사용하세요.</p>
+          <pre class="code-block"><code>npm install @anniepark/class-emmet</code></pre>
+          <pre class="code-block"><code>// src/main.js
+import '@anniepark/class-emmet';</code></pre>
+          <pre class="code-block"><code>&lt;script type="module" src="/src/main.js"&gt;&lt;/script&gt;</code></pre>
+        </article>
+
+        <article class="install-card">
+          <h3 data-ko="jsDelivr CDN으로 사용" data-en="Use the jsDelivr CDN">jsDelivr CDN으로 사용</h3>
+          <p data-ko="공개 GitHub 저장소에 있는 파일을 HTML에서 바로 불러옵니다." data-en="Load the file directly into your HTML from the public GitHub repository.">공개 GitHub 저장소에 있는 파일을 HTML에서 바로 불러옵니다.</p>
+          <pre class="code-block"><code>&lt;script src="https://cdn.jsdelivr.net/gh/annie309409/class-emmet@main/index.js" defer&gt;&lt;/script&gt;</code></pre>
+          <div class="hint">
+            <span data-ko="정적 파일 어디서든 사용할 수 있습니다!" data-en="You can use it with static HTML files!">정적 파일 어디서든 사용할 수 있습니다!</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="hint">
+        <span>✓</span>
+        <span><strong data-ko="사용하기:" data-en="How to use:">사용하기:</strong> <span data-ko="CSS 약어 뒤에 값과 단위를 붙여 요소의 class에 넣으세요." data-en="Add a value and unit after a CSS abbreviation, then put it in an element's class.">CSS 약어 뒤에 값과 단위를 붙여 요소의 class에 넣으세요.</span></span>
+      </div>
+    </section>
+
+    <section class="page section" id="try">
+      <div class="section-heading">
+        <div>
+          <span class="section-number" data-ko="02 / 직접 해보기" data-en="02 / TRY IT">02 / 직접 해보기</span>
+          <h2 data-ko="클래스를 바꿔보세요" data-en="Change the classes">클래스를 바꿔보세요</h2>
+          <p data-ko="아래 입력을 수정하면 오른쪽 미리보기가 바로 바뀝니다. 예시 버튼을 눌러도 됩니다." data-en="Edit the input to update the preview, or choose one of the example buttons.">아래 입력을 수정하면 오른쪽 미리보기가 바로 바뀝니다. 예시 버튼을 눌러도 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="playground">
+        <div class="playground-controls">
+          <label for="class-input" data-ko="미리보기에 적용할 class" data-en="Classes to apply to the preview">미리보기에 적용할 class</label>
+          <textarea class="class-input" id="class-input" spellcheck="false">p24px bgc#fc0 bdrs12px w100%</textarea>
+          <p class="control-note"><span data-ko="예:" data-en="e.g.:">예:</span> <code>p24px</code>, <code>w50%</code>, <code>bgc#fc0</code>, <code>bdrs12px</code></p>
+          <div class="presets" aria-label="예시 선택" data-ko-aria-label="예시 선택" data-en-aria-label="Choose an example">
+            <button class="preset" type="button" data-classes="p24px bgc#fc0 bdrs12px w100%" data-ko="노란 카드" data-en="Yellow card">노란 카드</button>
+            <button class="preset" type="button" data-classes="p16px bgc#8bd3dd bdrs20px w50%" data-ko="파란 카드" data-en="Blue card">파란 카드</button>
+            <button class="preset" type="button" data-classes="p12px bgc#ffadad bdrs8px w100%" data-ko="분홍 카드" data-en="Pink card">분홍 카드</button>
+          </div>
+        </div>
+
+        <div class="playground-stage">
+          <div class="stage-label"><span data-ko="미리보기" data-en="Preview">미리보기</span><span data-ko="입력하면 바로 반영" data-en="Updates as you type">입력하면 바로 반영</span></div>
+          <div class="stage-area">
+            <div class="preview-card p24px bgc#fc0 bdrs12px w100%" id="preview-card">
+              <div><strong data-ko="여기에 적용됩니다" data-en="Your styles appear here">여기에 적용됩니다</strong><span data-ko="HTML class만 바꿔보세요" data-en="Try changing the HTML classes">HTML class만 바꿔보세요</span></div>
+            </div>
+          </div>
+          <p class="current-classes"><span data-ko="현재 class:" data-en="Current classes:">현재 class:</span> <code id="current-classes"></code></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page section" id="examples">
+      <div class="section-heading">
+        <div>
+          <span class="section-number" data-ko="03 / 실제 사용 예시" data-en="03 / EXAMPLES">03 / 실제 사용 예시</span>
+          <h2 data-ko="자주 쓰는 조합" data-en="Common combinations">자주 쓰는 조합</h2>
+          <p data-ko="아래 class를 HTML 요소에 그대로 붙여 사용할 수 있습니다." data-en="Add these classes directly to an HTML element.">아래 class를 HTML 요소에 그대로 붙여 사용할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="examples-grid">
+        <article class="example-card">
+          <div class="example-result example-yellow p16px bgc#fc0 bdrs12px" data-ko="여백과 배경색" data-en="Padding and background color">여백과 배경색</div>
+          <h3 data-ko="카드 꾸미기" data-en="Style a card">카드 꾸미기</h3>
+          <pre class="code-block"><code>&lt;div class="p16px bgc#fc0 bdrs12px"&gt;</code></pre>
+        </article>
+        <article class="example-card">
+          <div class="example-result example-blue w50% h100px bgc#8bd3dd bdrs12px" data-ko="절반 너비" data-en="Half width">절반 너비</div>
+          <h3 data-ko="크기 지정하기" data-en="Set dimensions">크기 지정하기</h3>
+          <pre class="code-block"><code>&lt;div class="w50% h100px"&gt;</code></pre>
+        </article>
+        <article class="example-card">
+          <div class="example-result example-border bdw2px bdc#425c4d bdrs12px" data-ko="테두리와 모서리" data-en="Border and corners">테두리와 모서리</div>
+          <h3 data-ko="테두리 색 바꾸기" data-en="Change the border color">테두리 색 바꾸기</h3>
+          <pre class="code-block"><code>&lt;div class="bdw2px bdc#425c4d bdrs12px"&gt;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="page section" id="rules">
+      <div class="section-heading">
+        <div>
+          <span class="section-number" data-ko="04 / 값 입력 방법" data-en="04 / ENTERING VALUES">04 / 값 입력 방법</span>
+          <h2 data-ko="단위와 색상 입력" data-en="Units and colors">단위와 색상 입력</h2>
+          <p data-ko="값을 생략하면 단위가 자동으로 붙지 않습니다." data-en="Units are not added automatically. Include them when the CSS property requires one.">값을 생략하면 단위가 자동으로 붙지 않습니다.</p>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card">
+          <strong data-ko="단위가 필요한 값" data-en="Values that need units">단위가 필요한 값</strong>
+          <p><code>m16px</code>, <code>p1rem</code>, <code>w50%</code><span data-ko="처럼 숫자 바로 뒤에 단위를 입력하세요." data-en=" — add the unit directly after the number.">처럼 숫자 바로 뒤에 단위를 입력하세요.</span></p>
+        </article>
+        <article class="rule-card">
+          <strong data-ko="단위가 필요 없는 값" data-en="Values without units">단위가 필요 없는 값</strong>
+          <p><code>z1</code>, <code>op1</code>, <code>ord1</code><span data-ko="처럼 CSS가 숫자만 쓰는 속성은 숫자만 입력합니다." data-en=" — use numbers alone for CSS properties that do not take a unit.">처럼 CSS가 숫자만 쓰는 속성은 숫자만 입력합니다.</span></p>
+        </article>
+        <article class="rule-card">
+          <strong data-ko="색상" data-en="Colors">색상</strong>
+          <p><code>bgc#fc0</code>, <code>c#ffcc00</code><span data-ko="처럼 3·4·6·8자리 16진수 색상을 입력할 수 있습니다." data-en=" — use 3-, 4-, 6-, or 8-digit hex colors.">처럼 3·4·6·8자리 16진수 색상을 입력할 수 있습니다.</span></p>
+        </article>
+      </div>
+      <div class="hint">
+        <span>!</span>
+        <span data-ko="여러 값이 필요하거나 그림자·그라데이션처럼 복잡한 CSS는 일반 CSS로 작성하는 편이 좋습니다." data-en="For properties that need multiple values, or complex styles such as shadows and gradients, use regular CSS instead.">여러 값이 필요하거나 그림자·그라데이션처럼 복잡한 CSS는 일반 CSS로 작성하는 편이 좋습니다.</span>
+      </div>
+    </section>
+
+    <section class="page section" id="console">
+      <div class="section-heading">
+        <div>
+          <span class="section-number" data-ko="05 / 실행 확인" data-en="05 / CHECK THE CONSOLE">05 / 실행 확인</span>
+          <h2 data-ko="Console에서 확인하세요" data-en="Check the Console">Console에서 확인하세요</h2>
+          <p data-ko="라이브러리가 실행되면 브라우저 개발자 도구의 Console에 아래 문구가 표시됩니다." data-en="When the library runs, this message appears in the browser developer tools Console.">라이브러리가 실행되면 브라우저 개발자 도구의 Console에 아래 문구가 표시됩니다.</p>
+        </div>
+      </div>
+      <pre class="console-box"> ###  #      ###   ####  ####       ##### #   # #   # ##### #####
+#   # #     #   # #     #           #     ## ## ## ## #       #
+#     #     #####  ###   ###   ###  ####  # # # # # # ####    #
+#   # #     #   #     #     #       #     #   # #   # #       #
+ ###  ##### #   # ####  ####        ##### #   # #   # #####   #
+       HTML CLASS SCANNER  /  EMMET STYLE TOKENS - By Annie</pre>
+    </section>
+
+    <section class="page section" id="shortcuts">
+      <div class="section-heading">
+        <div>
+          <span class="section-number" data-ko="06 / 전체 목록" data-en="06 / FULL LIST">06 / 전체 목록</span>
+          <h2 data-ko="사용할 수 있는 단축키" data-en="Available shortcuts">사용할 수 있는 단축키</h2>
+          <p data-ko="약어나 CSS 속성을 검색하면 목록을 좁힐 수 있습니다." data-en="Search by abbreviation or CSS property to filter the list.">약어나 CSS 속성을 검색하면 목록을 좁힐 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="table-tools">
+        <p><strong id="shortcut-count">106</strong><span data-ko="개 단축키" data-en=" shortcuts">개 단축키</span></p>
+        <input class="search-input" id="shortcut-search" type="search" placeholder="예: bgc 또는 background-color" aria-label="단축키 검색" data-ko-placeholder="예: bgc 또는 background-color" data-en-placeholder="e.g. bgc or background-color" data-ko-aria-label="단축키 검색" data-en-aria-label="Search shortcuts">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th data-ko="단축키" data-en="Abbreviation">단축키</th><th data-ko="CSS 속성" data-en="CSS property">CSS 속성</th><th data-ko="사용 예시" data-en="Example">사용 예시</th></tr>
+          </thead>
+          <tbody id="shortcut-list">
+            <tr><td><code>m</code></td><td>margin</td><td><code>m16px</code></td></tr>
+            <tr><td><code>mt</code></td><td>margin-top</td><td><code>mt8px</code></td></tr>
+            <tr><td><code>mr</code></td><td>margin-right</td><td><code>mr8px</code></td></tr>
+            <tr><td><code>mb</code></td><td>margin-bottom</td><td><code>mb8px</code></td></tr>
+            <tr><td><code>ml</code></td><td>margin-left</td><td><code>ml8px</code></td></tr>
+            <tr><td><code>p</code></td><td>padding</td><td><code>p16px</code></td></tr>
+            <tr><td><code>pt</code></td><td>padding-top</td><td><code>pt8px</code></td></tr>
+            <tr><td><code>pr</code></td><td>padding-right</td><td><code>pr8px</code></td></tr>
+            <tr><td><code>pb</code></td><td>padding-bottom</td><td><code>pb8px</code></td></tr>
+            <tr><td><code>pl</code></td><td>padding-left</td><td><code>pl8px</code></td></tr>
+            <tr><td><code>w</code></td><td>width</td><td><code>w50%</code></td></tr>
+            <tr><td><code>h</code></td><td>height</td><td><code>h100vh</code></td></tr>
+            <tr><td><code>maw</code></td><td>max-width</td><td><code>maw1200px</code></td></tr>
+            <tr><td><code>mah</code></td><td>max-height</td><td><code>mah100vh</code></td></tr>
+            <tr><td><code>miw</code></td><td>min-width</td><td><code>miw320px</code></td></tr>
+            <tr><td><code>mih</code></td><td>min-height</td><td><code>mih200px</code></td></tr>
+            <tr><td><code>t</code></td><td>top</td><td><code>t8px</code></td></tr>
+            <tr><td><code>r</code></td><td>right</td><td><code>r8px</code></td></tr>
+            <tr><td><code>b</code></td><td>bottom</td><td><code>b8px</code></td></tr>
+            <tr><td><code>l</code></td><td>left</td><td><code>l8px</code></td></tr>
+            <tr><td><code>z</code></td><td>z-index</td><td><code>z1</code></td></tr>
+            <tr><td><code>fx</code></td><td>flex</td><td><code>fx1</code></td></tr>
+            <tr><td><code>fxg</code></td><td>flex-grow</td><td><code>fxg1</code></td></tr>
+            <tr><td><code>fxs</code></td><td>flex-shrink</td><td><code>fxs1</code></td></tr>
+            <tr><td><code>fxb</code></td><td>flex-basis</td><td><code>fxb0</code></td></tr>
+            <tr><td><code>ord</code></td><td>order</td><td><code>ord1</code></td></tr>
+            <tr><td><code>gtc</code></td><td>grid-template-columns</td><td><code>gtc1fr</code></td></tr>
+            <tr><td><code>gtr</code></td><td>grid-template-rows</td><td><code>gtr1fr</code></td></tr>
+            <tr><td><code>gc</code></td><td>grid-column</td><td><code>gc1</code></td></tr>
+            <tr><td><code>gr</code></td><td>grid-row</td><td><code>gr1</code></td></tr>
+            <tr><td><code>gcs</code></td><td>grid-column-start</td><td><code>gcs1</code></td></tr>
+            <tr><td><code>gce</code></td><td>grid-column-end</td><td><code>gce1</code></td></tr>
+            <tr><td><code>grs</code></td><td>grid-row-start</td><td><code>grs1</code></td></tr>
+            <tr><td><code>gre</code></td><td>grid-row-end</td><td><code>gre1</code></td></tr>
+            <tr><td><code>ga</code></td><td>grid-area</td><td><code>ga1</code></td></tr>
+            <tr><td><code>gg</code></td><td>grid-gap</td><td><code>gg8px</code></td></tr>
+            <tr><td><code>ggc</code></td><td>grid-column-gap</td><td><code>ggc8px</code></td></tr>
+            <tr><td><code>ggr</code></td><td>grid-row-gap</td><td><code>ggr8px</code></td></tr>
+            <tr><td><code>gap</code></td><td>gap</td><td><code>gap8px</code></td></tr>
+            <tr><td><code>cg</code>, <code>colg</code></td><td>column-gap</td><td><code>cg8px</code></td></tr>
+            <tr><td><code>rg</code></td><td>row-gap</td><td><code>rg8px</code></td></tr>
+            <tr><td><code>bg</code></td><td>background</td><td><code>bg#fc0</code></td></tr>
+            <tr><td><code>bgc</code></td><td>background-color</td><td><code>bgc#fc0</code></td></tr>
+            <tr><td><code>bgp</code></td><td>background-position</td><td><code>bgp0</code></td></tr>
+            <tr><td><code>bgs</code></td><td>background-size</td><td><code>bgs100%</code></td></tr>
+            <tr><td><code>c</code></td><td>color</td><td><code>c#fc0</code></td></tr>
+            <tr><td><code>op</code></td><td>opacity</td><td><code>op1</code></td></tr>
+            <tr><td><code>td</code>, <code>tdn</code>, <code>tdu</code>, <code>tdl</code></td><td>text-decoration</td><td><code>td#fc0</code></td></tr>
+            <tr><td><code>ti</code></td><td>text-indent</td><td><code>ti8px</code></td></tr>
+            <tr><td><code>ws</code></td><td>word-spacing</td><td><code>ws1px</code></td></tr>
+            <tr><td><code>ls</code></td><td>letter-spacing</td><td><code>ls1px</code></td></tr>
+            <tr><td><code>va</code></td><td>vertical-align</td><td><code>va1px</code></td></tr>
+            <tr><td><code>bd</code></td><td>border</td><td><code>bd#fc0</code></td></tr>
+            <tr><td><code>bdt</code></td><td>border-top</td><td><code>bdt#fc0</code></td></tr>
+            <tr><td><code>bdr</code></td><td>border-right</td><td><code>bdr#fc0</code></td></tr>
+            <tr><td><code>bdb</code></td><td>border-bottom</td><td><code>bdb#fc0</code></td></tr>
+            <tr><td><code>bdl</code></td><td>border-left</td><td><code>bdl#fc0</code></td></tr>
+            <tr><td><code>bdc</code></td><td>border-color</td><td><code>bdc#fc0</code></td></tr>
+            <tr><td><code>bdw</code></td><td>border-width</td><td><code>bdw1px</code></td></tr>
+            <tr><td><code>bdtc</code></td><td>border-top-color</td><td><code>bdtc#fc0</code></td></tr>
+            <tr><td><code>bdrc</code></td><td>border-right-color</td><td><code>bdrc#fc0</code></td></tr>
+            <tr><td><code>bdbc</code></td><td>border-bottom-color</td><td><code>bdbc#fc0</code></td></tr>
+            <tr><td><code>bdlc</code></td><td>border-left-color</td><td><code>bdlc#fc0</code></td></tr>
+            <tr><td><code>bdtw</code></td><td>border-top-width</td><td><code>bdtw1px</code></td></tr>
+            <tr><td><code>bdrw</code></td><td>border-right-width</td><td><code>bdrw1px</code></td></tr>
+            <tr><td><code>bdbw</code></td><td>border-bottom-width</td><td><code>bdbw1px</code></td></tr>
+            <tr><td><code>bdlw</code></td><td>border-left-width</td><td><code>bdlw1px</code></td></tr>
+            <tr><td><code>bdrs</code></td><td>border-radius</td><td><code>bdrs8px</code></td></tr>
+            <tr><td><code>bdtrrs</code></td><td>border-top-right-radius</td><td><code>bdtrrs8px</code></td></tr>
+            <tr><td><code>bdtlrs</code></td><td>border-top-left-radius</td><td><code>bdtlrs8px</code></td></tr>
+            <tr><td><code>bdbrrs</code></td><td>border-bottom-right-radius</td><td><code>bdbrrs8px</code></td></tr>
+            <tr><td><code>bdblrs</code></td><td>border-bottom-left-radius</td><td><code>bdblrs8px</code></td></tr>
+            <tr><td><code>ol</code></td><td>outline</td><td><code>ol#fc0</code></td></tr>
+            <tr><td><code>olc</code></td><td>outline-color</td><td><code>olc#fc0</code></td></tr>
+            <tr><td><code>olw</code></td><td>outline-width</td><td><code>olw1px</code></td></tr>
+            <tr><td><code>olo</code></td><td>outline-offset</td><td><code>olo4px</code></td></tr>
+            <tr><td><code>trfo</code></td><td>transform-origin</td><td><code>trfo50%</code></td></tr>
+            <tr><td><code>pers</code></td><td>perspective</td><td><code>pers500px</code></td></tr>
+            <tr><td><code>perso</code></td><td>perspective-origin</td><td><code>perso50%</code></td></tr>
+            <tr><td><code>lis</code></td><td>list-style</td><td><code>liscustom1</code></td></tr>
+            <tr><td><code>list</code></td><td>list-style-type</td><td><code>listcustom1</code></td></tr>
+            <tr><td><code>bdsp</code></td><td>border-spacing</td><td><code>bdsp8px</code></td></tr>
+            <tr><td><code>colm</code></td><td>columns</td><td><code>colm2</code></td></tr>
+            <tr><td><code>colc</code></td><td>column-count</td><td><code>colc2</code></td></tr>
+            <tr><td><code>colw</code></td><td>column-width</td><td><code>colw100px</code></td></tr>
+            <tr><td><code>colr</code></td><td>column-rule</td><td><code>colr#fc0</code></td></tr>
+            <tr><td><code>colrc</code></td><td>column-rule-color</td><td><code>colrc#fc0</code></td></tr>
+            <tr><td><code>colrw</code></td><td>column-rule-width</td><td><code>colrw1px</code></td></tr>
+            <tr><td><code>opos</code></td><td>object-position</td><td><code>opos50%</code></td></tr>
+            <tr><td><code>coi</code></td><td>counter-increment</td><td><code>coiitem1</code></td></tr>
+            <tr><td><code>cor</code></td><td>counter-reset</td><td><code>coritem1</code></td></tr>
+            <tr><td><code>smt</code></td><td>scroll-margin-top</td><td><code>smt8px</code></td></tr>
+            <tr><td><code>smr</code></td><td>scroll-margin-right</td><td><code>smr8px</code></td></tr>
+            <tr><td><code>smb</code></td><td>scroll-margin-bottom</td><td><code>smb8px</code></td></tr>
+            <tr><td><code>sml</code></td><td>scroll-margin-left</td><td><code>sml8px</code></td></tr>
+            <tr><td><code>spt</code></td><td>scroll-padding-top</td><td><code>spt8px</code></td></tr>
+            <tr><td><code>spr</code></td><td>scroll-padding-right</td><td><code>spr8px</code></td></tr>
+            <tr><td><code>spb</code></td><td>scroll-padding-bottom</td><td><code>spb8px</code></td></tr>
+            <tr><td><code>spl</code></td><td>scroll-padding-left</td><td><code>spl8px</code></td></tr>
+            <tr><td><code>acc</code></td><td>accent-color</td><td><code>acc#fc0</code></td></tr>
+            <tr><td><code>caret</code></td><td>caret-color</td><td><code>caret#fc0</code></td></tr>
+            <tr><td><code>ar</code></td><td>aspect-ratio</td><td><code>ar16</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page footer">
+    <span data-ko="class-emmet · HTML에서 간단하게 CSS 적용하기" data-en="class-emmet · Apply simple CSS with HTML classes">class-emmet · HTML에서 간단하게 CSS 적용하기</span>
+    <a href="#home" data-ko="맨 위로 ↑" data-en="Back to top ↑">맨 위로 ↑</a>
+  </footer>
+
+  <style>
+    .example-yellow {
+      background: #fc0;
+    }
+
+    .example-blue {
+      background: #8bd3dd;
+    }
+
+    .example-border {
+      border-style: solid;
+    }
+  </style>
+
+  <script>
+    const classInput = document.querySelector('#class-input');
+    const previewCard = document.querySelector('#preview-card');
+    const currentClasses = document.querySelector('#current-classes');
+    let currentLanguage = 'en';
+
+    function updatePreview(value = classInput.value) {
+      const classes = value.trim().split(/\s+/).filter(Boolean);
+      previewCard.className = ['preview-card', ...classes].join(' ');
+      currentClasses.textContent = classes.length
+        ? classes.join(' ')
+        : currentLanguage === 'ko' ? '클래스를 입력하세요' : 'Enter classes to preview';
+    }
+
+    classInput.addEventListener('input', () => updatePreview());
+
+    document.querySelectorAll('[data-classes]').forEach(button => {
+      button.addEventListener('click', () => {
+        classInput.value = button.dataset.classes;
+        updatePreview();
+      });
+    });
+
+    const languageButtons = [...document.querySelectorAll('[data-language]')];
+
+    function setLanguage(language) {
+      if (language !== 'ko' && language !== 'en') {
+        throw new Error(`Unsupported language: ${language}`);
+      }
+
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.title = language === 'ko'
+        ? 'class-emmet — HTML로 간단한 CSS'
+        : 'class-emmet — Simple CSS with HTML classes';
+      document.querySelector('meta[name="description"]').content = language === 'ko'
+        ? 'HTML 클래스만으로 간단한 CSS를 적용하는 class-emmet 사용 안내'
+        : 'A guide to applying simple CSS with HTML classes using class-emmet';
+
+      document.querySelectorAll('[data-ko][data-en]').forEach(element => {
+        element.textContent = element.getAttribute(`data-${language}`);
+      });
+
+      document.querySelectorAll('[data-ko-placeholder][data-en-placeholder]').forEach(element => {
+        element.placeholder = element.getAttribute(`data-${language}-placeholder`);
+      });
+
+      document.querySelectorAll('[data-ko-aria-label][data-en-aria-label]').forEach(element => {
+        element.setAttribute('aria-label', element.getAttribute(`data-${language}-aria-label`));
+      });
+
+      languageButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      });
+
+      updatePreview();
+    }
+
+    languageButtons.forEach(button => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
+    });
+
+    const shortcutSearch = document.querySelector('#shortcut-search');
+    const shortcutRows = [...document.querySelectorAll('#shortcut-list tr')];
+    const shortcutCount = document.querySelector('#shortcut-count');
+
+    shortcutSearch.addEventListener('input', () => {
+      const query = shortcutSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      shortcutRows.forEach(row => {
+        const isVisible = row.textContent.toLowerCase().includes(query);
+        row.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      shortcutCount.textContent = visibleCount;
+    });
+
+    setLanguage('en');
+  </script>
+</body>
+</html>
