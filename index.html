@@ -640,6 +640,7 @@
         gap: 34px;
         padding: 62px 0;
       }
+      
 
       .hero-panel {
         max-width: 540px;
@@ -660,10 +661,19 @@
         min-height: 62px;
         padding: 0 16px;
       }
-
+      h2{
+        font-size: 15px;
+        margin: 0;
+        margin-top: 20px;
+      }
+      h1{
+        font-size: 20px;
+        margin: 0;
+        margin-top: 10px;
+      }
+      
       .nav {
-        gap: 13px;
-        font-size: 12px;
+        display: none;
       }
 
       .nav a:last-child {
@@ -677,9 +687,11 @@
       .hero {
         padding: 50px 0;
       }
-
+      
       .hero-copy {
-        font-size: 16px;
+        margin-top: 10px;
+        line-height: 20px;
+        font-size: 12px;
       }
 
       .hero-panel,
@@ -687,6 +699,9 @@
       .playground-controls,
       .playground-stage {
         padding: 17px;
+        width: 100%;
+        outline: 1px solid green;
+        
       }
 
       .section {
@@ -698,11 +713,15 @@
         align-items: flex-start;
         flex-direction: column;
       }
+      .install-card, .example-card, .rule-card{
+        width: 100%;
+      }
 
       .install-grid,
       .examples-grid,
       .rules-grid {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-wrap: wrap;
       }
 
       .search-input {
@@ -711,6 +730,21 @@
 
       .footer {
         flex-direction: column;
+      }
+      .to-top::before{
+        content : '↑';
+        display: 'block';
+        font-size: 25px; 
+      }
+      .to-top{
+        position: fixed;
+        bottom: 1vw;
+        right:1vw;
+        padding:0  10px;
+        background-color: rgba(0,0,0,0.7);
+        border-radius: 20px;
+        color: #fff;
+        font-size: 0;
       }
     }
   </style>
@@ -765,7 +799,7 @@
         <div>
           <span class="section-number" data-ko="01 / 시작하기" data-en="01 / GET STARTED">01 / 시작하기</span>
           <h2 data-ko="불러오는 방법을 고르세요" data-en="Choose how to add the library">불러오는 방법을 고르세요</h2>
-          <p data-ko="Vite 프로젝트에서는 npm으로, HTML 파일만 있다면 jsDelivr로 불러오면 됩니다." data-en="Use npm in a Vite project, or load it from jsDelivr if you only have an HTML file.">Vite 프로젝트에서는 npm으로, HTML 파일만 있다면 jsDelivr로 불러오면 됩니다.</p>
+          <p data-ko="빌드가 필요한 프로그램은 npm으로, 정적 HTML 파일만 있다면 jsDelivr로 불러오면 됩니다." data-en="Use npm for projects that require a build, or jsDelivr for static HTML files.">빌드가 필요한 프로그램은 npm으로, 정적 HTML 파일만 있다면 jsDelivr로 불러오면 됩니다.</p>
         </div>
       </div>
 
@@ -1032,7 +1066,7 @@ import '@anniepark/class-emmet';</code></pre>
 
   <footer class="page footer">
     <span data-ko="class-emmet · HTML에서 간단하게 CSS 적용하기" data-en="class-emmet · Apply simple CSS with HTML classes">class-emmet · HTML에서 간단하게 CSS 적용하기</span>
-    <a href="#home" data-ko="맨 위로 ↑" data-en="Back to top ↑">맨 위로 ↑</a>
+    <a href="#home" data-ko="맨 위로 ↑"  class="to-top" data-en="Back to top ↑">맨 위로 ↑</a>
   </footer>
 
   <style>
