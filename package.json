@@ -1,8 +1,12 @@
 {
   "name": "@anniepark/class-emmet",
   "version": "1.0.0",
-  "description": "Convert Emmet-style HTML classes into inline CSS styles automatically.",
-  "main": "class-emmet.js",
+  "description": "Apply simple CSS with Emmet-style classes in the browser.",
+  "main": "index.js",
+  "browser": "index.js",
+  "files": [
+    "index.js"
+  ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
