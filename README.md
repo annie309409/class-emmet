@@ -23,7 +23,7 @@ npm install @anniepark/class-emmet
 In your browser entry file, such as `src/main.js`, add:
 
 ```js
-import '@anniepark/class-emmet';
+import 'class-emmet';
 ```
 
 Then load the entry file from your HTML:
@@ -127,7 +127,7 @@ npm install @anniepark/class-emmet
 브라우저에서 실행되는 파일(예: `src/main.js`)에 다음 코드를 추가하세요.
 
 ```js
-import '@anniepark/class-emmet';
+import 'class-emmet';
 ```
 
 그리고 HTML에서 해당 파일을 불러오세요.
