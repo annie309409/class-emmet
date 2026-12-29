@@ -17,7 +17,7 @@ After the package is published to npm, use it in a project made with Vite or a
 similar tool. Run this command in your project folder:
 
 ```bash
-npm install @anniepark/class-emmet
+npm install class-emmet
 ```
 
 In your browser entry file, such as `src/main.js`, add:
@@ -121,7 +121,7 @@ npm에 패키지가 게시된 뒤, Vite 같은 도구를 사용하는 프로젝�
 명령어를 실행하세요.
 
 ```bash
-npm install @anniepark/class-emmet
+npm install class-emmet
 ```
 
 브라우저에서 실행되는 파일(예: `src/main.js`)에 다음 코드를 추가하세요.
