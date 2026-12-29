@@ -1,4 +1,6 @@
+name: Stage npm package
 
+on:
   push:
     tags:
       - "v*"
