@@ -1,0 +1,126 @@
+name: Publish class-emmet
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "class-emmet/**"
+      - ".github/workflows/publish-class-emmet.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install JavaScript processing tools
+        run: npm install --global javascript-obfuscator@4.1.1 terser@5
+
+      - name: Prepare published files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          source_dir="class-emmet"
+          publish_dir="$RUNNER_TEMP/class-emmet"
+          clean_dir="$RUNNER_TEMP/class-emmet-clean"
+          header_file="$RUNNER_TEMP/class-emmet-header.txt"
+
+          if [[ ! -f "$source_dir/index.js" ]]; then
+            echo "::error::class-emmet/index.js was not found."
+            exit 1
+          fi
+
+          mkdir -p "$publish_dir" "$clean_dir"
+          cp -a "$source_dir/." "$publish_dir/"
+
+          # index.js의 첫 번째 블록 주석을 보관합니다.
+          if ! awk '
+            NR == 1 && $0 == "/*" { in_header = 1 }
+            in_header { print }
+            in_header && $0 == "*/" { found = 1; exit }
+            END { if (!found) exit 1 }
+          ' "$source_dir/index.js" > "$header_file"; then
+            echo "::error::A block comment is required at the beginning of index.js."
+            exit 1
+          fi
+
+          mapfile -d '' js_files < <(find "$source_dir" -type f -name '*.js' -print0)
+          if [[ ${#js_files[@]} -eq 0 ]]; then
+            echo "::error::No JavaScript files found under $source_dir."
+            exit 1
+          fi
+
+          for source_file in "${js_files[@]}"; do
+            relative_path="${source_file#"$source_dir"/}"
+            output_file="$publish_dir/$relative_path"
+            clean_file="$clean_dir/$relative_path.clean.js"
+            obfuscated_file="$clean_dir/$relative_path.obfuscated.js"
+
+            mkdir -p "$(dirname "$output_file")"
+            mkdir -p "$(dirname "$clean_file")"
+
+            terser "$source_file" \
+              --comments false \
+              --output "$clean_file"
+
+            javascript-obfuscator "$clean_file" \
+              --output "$obfuscated_file"
+
+            if [[ "$relative_path" == "index.js" ]]; then
+              cat "$header_file" "$obfuscated_file" > "$output_file"
+            else
+              cp "$obfuscated_file" "$output_file"
+            fi
+          done
+
+          echo "PUBLISH_DIR=$publish_dir" >> "$GITHUB_ENV"
+
+      - name: Publish to class-emmet repository
+        env:
+          GH_TOKEN: ${{ secrets.CLASS_EMMET_TOKEN }}
+          REPOSITORY: annie309409/class-emmet
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          : "${GH_TOKEN:?Add CLASS_EMMET_TOKEN as a repository secret}"
+          gh auth setup-git
+
+          branch="$(gh repo view "$REPOSITORY" --json defaultBranchRef --jq '.defaultBranchRef.name // "main"')"
+          target_dir="$RUNNER_TEMP/class-emmet-target"
+
+          gh repo clone "$REPOSITORY" "$target_dir"
+          git -C "$target_dir" checkout -B "$branch"
+
+          rsync -a --delete \
+            --exclude='.git/' \
+            --exclude='/.github/workflows/publish-class-emmet.yml' \
+            --exclude='/README*' \
+            "$PUBLISH_DIR/" "$target_dir/"
+          if [[ -f "$PUBLISH_DIR/README.md" ]]; then
+            cp "$PUBLISH_DIR/README.md" "$target_dir/README.md"
+          fi
+
+          git -C "$target_dir" config user.name "github-actions[bot]"
+          git -C "$target_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$target_dir" add --all
+
+          if ! git -C "$target_dir" diff --cached --quiet; then
+            git -C "$target_dir" commit -m "Publish obfuscated class-emmet"
+            git -C "$target_dir" push --set-upstream origin "$branch"
+          else
+            echo "No changes to publish."
+          fi
