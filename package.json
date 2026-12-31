@@ -1,6 +1,6 @@
 {
   "name": "class-emmet",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Apply simple CSS with Emmet-style classes in the browser.",
   "main": "index.js",
   "browser": "index.js",
