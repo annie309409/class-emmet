@@ -17,7 +17,7 @@ After the package is published to npm, use it in a project made with Vite or a
 similar tool. Run this command in your project folder:
 
 ```bash
-npm install class-emmet
+npm install @anniepark/class-emmet
 ```
 
 In your browser entry file, such as `src/main.js`, add:
@@ -90,7 +90,7 @@ or gradients) are better written in regular CSS.
 
 ### Check that it loaded
 
-When the script runs, open your browser's Developer Tools, select **Console**,
+When the script runs, open your browser's Developer Tools, select Console,
 and you will see:
 
 ```text
@@ -121,7 +121,7 @@ npm에 패키지가 게시된 뒤, Vite 같은 도구를 사용하는 프로젝�
 명령어를 실행하세요.
 
 ```bash
-npm install class-emmet
+npm install @anniepark/class-emmet
 ```
 
 브라우저에서 실행되는 파일(예: `src/main.js`)에 다음 코드를 추가하세요.
@@ -193,7 +193,7 @@ border-radius. 전체 접두사 목록은 아래 표를 확인하세요.
 
 ### 스크립트 실행 확인하기
 
-스크립트가 실행되면 브라우저 개발자 도구에서 **Console**을 열었을 때 다음
+스크립트가 실행되면 브라우저 개발자 도구에서 Console을 열었을 때 다음
 글자가 표시됩니다.
 
 ```text
@@ -263,16 +263,16 @@ Add the example token to an element's `class` attribute.
 | `bgs` | `background-size` | `bgs100%` |
 | `c` | `color` | `c#fc0` |
 | `op` | `opacity` | `op1` |
-| `td`, `tdn`, `tdu`, `tdl` | `text-decoration` | `td#fc0`* |
+| `td`, `tdn`, `tdu`, `tdl` | `text-decoration` | `td#fc0` |
 | `ti` | `text-indent` | `ti8px` |
 | `ws` | `word-spacing` | `ws1px` |
 | `ls` | `letter-spacing` | `ls1px` |
 | `va` | `vertical-align` | `va1px` |
-| `bd` | `border` | `bd#fc0`* |
-| `bdt` | `border-top` | `bdt#fc0`* |
-| `bdr` | `border-right` | `bdr#fc0`* |
-| `bdb` | `border-bottom` | `bdb#fc0`* |
-| `bdl` | `border-left` | `bdl#fc0`* |
+| `bd` | `border` | `bd#fc0` |
+| `bdt` | `border-top` | `bdt#fc0` |
+| `bdr` | `border-right` | `bdr#fc0` |
+| `bdb` | `border-bottom` | `bdb#fc0` |
+| `bdl` | `border-left` | `bdl#fc0` |
 | `bdc` | `border-color` | `bdc#fc0` |
 | `bdw` | `border-width` | `bdw1px` |
 | `bdtc` | `border-top-color` | `bdtc#fc0` |
@@ -288,20 +288,20 @@ Add the example token to an element's `class` attribute.
 | `bdtlrs` | `border-top-left-radius` | `bdtlrs8px` |
 | `bdbrrs` | `border-bottom-right-radius` | `bdbrrs8px` |
 | `bdblrs` | `border-bottom-left-radius` | `bdblrs8px` |
-| `ol` | `outline` | `ol#fc0`* |
+| `ol` | `outline` | `ol#fc0` |
 | `olc` | `outline-color` | `olc#fc0` |
 | `olw` | `outline-width` | `olw1px` |
 | `olo` | `outline-offset` | `olo4px` |
 | `trfo` | `transform-origin` | `trfo50%` |
 | `pers` | `perspective` | `pers500px` |
 | `perso` | `perspective-origin` | `perso50%` |
-| `lis` | `list-style` | `liscustom1`** |
-| `list` | `list-style-type` | `listcustom1`** |
+| `lis` | `list-style` | `liscustom1` |
+| `list` | `list-style-type` | `listcustom1` |
 | `bdsp` | `border-spacing` | `bdsp8px` |
 | `colm` | `columns` | `colm2` |
 | `colc` | `column-count` | `colc2` |
 | `colw` | `column-width` | `colw100px` |
-| `colr` | `column-rule` | `colr#fc0`* |
+| `colr` | `column-rule` | `colr#fc0` |
 | `colrc` | `column-rule-color` | `colrc#fc0` |
 | `colrw` | `column-rule-width` | `colrw1px` |
 | `opos` | `object-position` | `opos50%` |
@@ -319,9 +319,9 @@ Add the example token to an element's `class` attribute.
 | `caret` | `caret-color` | `caret#fc0` |
 | `ar` | `aspect-ratio` | `ar16` |
 
-`*` Color-only border, outline, column-rule, and text-decoration shorthands do
+`` Color-only border, outline, column-rule, and text-decoration shorthands do
 not set their style/line, so add those separately in regular CSS to make them
 visible.
 
-`*` 색상만 지정하는 border, outline, column-rule, text-decoration 축약 속성은 작동하지 않으므로, 
+`` 색상만 지정하는 border, outline, column-rule, text-decoration 축약 속성은 작동하지 않으므로, 
 화면에 보이게 하려면 일반 CSS로 해당 값을 별도 지정하세요.
