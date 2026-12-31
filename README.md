@@ -17,7 +17,7 @@ After the package is published to npm, use it in a project made with Vite or a
 similar tool. Run this command in your project folder:
 
 ```bash
-npm install @anniepark/class-emmet
+npm install class-emmet
 ```
 
 In your browser entry file, such as `src/main.js`, add:
@@ -38,7 +38,7 @@ For a public GitHub repository, add this script to your HTML:
 
 ```html
 <head>
-  <script src="https://cdn.jsdelivr.net/gh/annie309409/class-emmet@main/index.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/class-emmet@main/index.js" defer></script>
 </head>
 ```
 
@@ -121,7 +121,7 @@ npm에 패키지가 게시된 뒤, Vite 같은 도구를 사용하는 프로젝�
 명령어를 실행하세요.
 
 ```bash
-npm install @anniepark/class-emmet
+npm install class-emmet
 ```
 
 브라우저에서 실행되는 파일(예: `src/main.js`)에 다음 코드를 추가하세요.
@@ -143,7 +143,7 @@ npm이나 빌드 도구 없이 HTML만 사용하는 경우, 공개 GitHub 저장
 
 ```html
 <head>
-  <script src="https://cdn.jsdelivr.net/gh/annie309409/class-emmet@main/index.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/class-emmet@main/index.js" defer></script>
 </head>
 ```
 
